@@ -14,23 +14,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar codigo
+      - name: Baixar projeto
         uses: actions/checkout@v6
 
-      - name: Configurar Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-
-      - name: Instalar dependencias
+      - name: Descompactar projeto
         run: |
-          python -m pip install --upgrade pip
-          pip install flet
+          unzip -q avaliacao_nutri.zip -d projeto
+          find projeto -name pyproject.toml
 
       - name: Gerar APK
         uses: flet-dev/flet-build-action@v1
         with:
           target: apk
+          working-directory: projeto
           runner-python-version: "3.13"
           bundled-python-version: "3.13"
 
@@ -38,5 +34,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: avaliacao-nutri-apk
-          path: build/apk/*.apk
+          path: projeto/build/apk/*.apk
           if-no-files-found: error
