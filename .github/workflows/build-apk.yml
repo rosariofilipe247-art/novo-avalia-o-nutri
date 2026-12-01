@@ -19,7 +19,7 @@ jobs:
 
       - name: Descompactar projeto
         run: |
-          unzip -oq "Avaliarcão nutri.zip" -d projeto
+          unzip -oq "Avaliacao_nutri.zip" -d projeto
 
       - name: Gerar APK
         uses: flet-dev/flet-build-action@v1
