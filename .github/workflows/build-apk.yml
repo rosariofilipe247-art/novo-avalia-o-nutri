@@ -19,7 +19,7 @@ jobs:
 
       - name: Descompactar projeto
         run: |
-          unzip -q avaliacao_nutri.zip -d projeto
+          unzip -q Avaliacao_nutri.zip -d projeto
           find projeto -name pyproject.toml
 
       - name: Gerar APK
