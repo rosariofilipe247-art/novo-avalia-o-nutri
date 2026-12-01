@@ -15,12 +15,11 @@ jobs:
 
     steps:
       - name: Baixar projeto
-        uses: actions/checkout@v6
+        uses: actions/checkout@v4
 
       - name: Descompactar projeto
         run: |
-          unzip -q Avaliacao_nutri.zip -d projeto
-          find projeto -name pyproject.toml
+          unzip -oq "Avaliarcão nutri.zip" -d projeto
 
       - name: Gerar APK
         uses: flet-dev/flet-build-action@v1
@@ -31,7 +30,7 @@ jobs:
           bundled-python-version: "3.13"
 
       - name: Salvar APK
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: avaliacao-nutri-apk
           path: projeto/build/apk/*.apk
